@@ -58,7 +58,7 @@ const SourcesPage: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col bg-custom-background text-custom-primary-text">
       <NavBar />
-      <main className="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-16">
+      <main className="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-[var(--site-header-height,64px)]">
         <h1 className="text-2xl font-bold mb-4">Data Sources</h1>
         {isLoading ? (
           <div>Loading...</div>
