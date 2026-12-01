@@ -113,7 +113,7 @@ export const App = () => {
     >
       <main
         id="main"
-        className="min-h-[95dvh] flex w-full items-center pt-[60px] md:pt-[76px] 2xl:pt-[122px]"
+        className="min-h-[95dvh] flex w-full items-center pt-[var(--site-header-height,60px)] md:pt-[var(--site-header-height,76px)] 2xl:pt-[var(--site-header-height,122px)]"
       >
         {isLoading && <LoadingBar />}
         <NavBar />

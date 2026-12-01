@@ -117,8 +117,31 @@ const MenuSwitcher = () => {
 };
 
 const NavBar = () => {
+  const headerRef = useRef<HTMLElement>(null);
   const { hiddenHomeFacet } = useIsInitialStateWithoutFilter();
   const { makeQuery } = useSearchQuery();
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+
+    const updateHeaderHeight = () => {
+      document.documentElement.style.setProperty(
+        "--site-header-height",
+        `${header.getBoundingClientRect().height}px`
+      );
+    };
+
+    updateHeaderHeight();
+    const observer = new ResizeObserver(updateHeaderHeight);
+    observer.observe(header);
+
+    return () => {
+      observer.disconnect();
+      document.documentElement.style.removeProperty("--site-header-height");
+    };
+  }, []);
+
   const handleSubmit = (input: string) => {
     makeQuery(input);
   };
@@ -128,46 +151,51 @@ const NavBar = () => {
   };
 
   return (
-    <nav
-      className={`navBar pointer-events-auto fixed top-0  text-left md:text-center w-full text-xs md:text-base 2xl:text-xl leading-normal z-40 ${
-        hiddenHomeFacet ? "bg-custom-hover-state shadow-md" : ""
-      }`}
+    <header
+      ref={headerRef}
+      className="pointer-events-auto fixed top-0 w-full z-40"
     >
       {!hiddenHomeFacet && <BossBanner />}
-      <div
-        className={`flex items-center justify-between p-3 md:p-5 2xl:p-7 w-full max-w-[1920px] m-auto ${
-          !hiddenHomeFacet ? "flex-row-reverse" : ""
+      <nav
+        className={`navBar text-left md:text-center w-full text-xs md:text-base 2xl:text-xl leading-normal ${
+          hiddenHomeFacet ? "bg-custom-hover-state shadow-md" : ""
         }`}
       >
-        <Link className={hiddenHomeFacet ? "" : "hidden"} href="/">
-          <Image
-            src="/btc-main.png"
-            className="max-w-[140px] lg:max-w-[240px] 2xl:max-w-[300px] "
-            alt="bitcoin logo"
-            width={459}
-            height={69}
-            priority
-          />
-        </Link>
-        {hiddenHomeFacet && (
-          <div className="hidden md:block w-[45vw]">
-            <SearchBox
-              autocompleteMinimumCharacters={3}
-              view={SearchBoxView}
-              autocompleteSuggestions={true}
-              debounceLength={0}
-              onSubmit={handleSubmit}
-              className="w-auto mx-10"
-              onSelectAutocomplete={handleAutoCompleteSelect}
+        <div
+          className={`flex items-center justify-between p-3 md:p-5 2xl:p-7 w-full max-w-[1920px] m-auto ${
+            !hiddenHomeFacet ? "flex-row-reverse" : ""
+          }`}
+        >
+          <Link className={hiddenHomeFacet ? "" : "hidden"} href="/">
+            <Image
+              src="/btc-main.png"
+              className="max-w-[140px] lg:max-w-[240px] 2xl:max-w-[300px] "
+              alt="bitcoin logo"
+              width={459}
+              height={69}
+              priority
             />
+          </Link>
+          {hiddenHomeFacet && (
+            <div className="hidden md:block w-[45vw]">
+              <SearchBox
+                autocompleteMinimumCharacters={3}
+                view={SearchBoxView}
+                autocompleteSuggestions={true}
+                debounceLength={0}
+                onSubmit={handleSubmit}
+                className="w-auto mx-10"
+                onSelectAutocomplete={handleAutoCompleteSelect}
+              />
+            </div>
+          )}
+          <div className="flex items-center gap-3 md:gap-4">
+            <ThemeSwitcher />
+            <MenuSwitcher />
           </div>
-        )}
-        <div className="flex items-center gap-3 md:gap-4">
-          <ThemeSwitcher />
-          <MenuSwitcher />
         </div>
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 };
 
