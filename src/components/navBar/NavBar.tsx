@@ -12,7 +12,6 @@ import useSearchQuery from "@/hooks/useSearchQuery";
 import { removeMarkdownCharacters } from "@/utils/elastic-search-ui-functions";
 import { useTheme } from "@/context/Theme";
 import { Tooltip } from "@chakra-ui/react";
-import BossBanner from "../Banner";
 
 function ThemeSwitcher() {
   const { theme, toggleTheme } = useTheme();
@@ -155,7 +154,6 @@ const NavBar = () => {
       ref={headerRef}
       className="pointer-events-auto fixed top-0 w-full z-40"
     >
-      {!hiddenHomeFacet && <BossBanner />}
       <nav
         className={`navBar text-left md:text-center w-full text-xs md:text-base 2xl:text-xl leading-normal ${
           hiddenHomeFacet ? "bg-custom-hover-state shadow-md" : ""
